@@ -174,7 +174,19 @@ def analisis_sintactico(cadena_tokens):
     print("ERROR SINTÁCTICO: La secuencia de tokens no pertenece a la gramática.")
     return False
 
-tokens_entrada = [
+def leer_tokens():
+    tokens = []
+    with open('listado_tokens.txt', 'r', encoding='utf-8') as file:
+        for line in file:
+            try:
+                tokens.append(int(line))
+            except:
+                pass
+    
+    return tokens
+
+
+tokens_prueba = [
     1160, 1130, 6000, 3020, 6000, 2120, 7000, 3020, 7000, 3010,
     1160, 1130, 1110, 6000, 4010, 4020, 5010,
     1100, 4010, 1130, 6000, 2120, 7000, 3010, 6000, 2080, 7000, 3010, 6000, 2020, 2020, 4020, 5010,
@@ -182,5 +194,7 @@ tokens_entrada = [
     5020,
     5020
 ]
+
+tokens_entrada = leer_tokens()
 
 analisis_sintactico(tokens_entrada)
