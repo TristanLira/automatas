@@ -22,7 +22,9 @@ GRAMATICA = {
     'P': [
         ['V', 'P'],
         ['F', 'P'],
-        ['λ']
+        #['λ']
+        ['V'],
+        ['F']
     ],
     'V': [
         ['A', 'T', 6000, 2120, 'E', 3010],
@@ -75,7 +77,8 @@ GRAMATICA = {
     ],
     'Cn': [
         ['E', 'Or', 'E', 'Cn_cola'],
-        [4010, 'Cn', 4020, 'Cn_cola']
+        [4010, 'Cn', 4020, 'Cn_cola'],
+        [2160, 'Cn', 'Cn_cola']
     ],
     'Cn_cola': [
         ['Ob', 'Cn', 'Cn_cola'],
@@ -120,8 +123,7 @@ GRAMATICA = {
     ],
     'Ob': [
         [2140],
-        [2150],
-        [2160]
+        [2150]
     ]
 }
 
@@ -173,6 +175,9 @@ def analisis_sintactico(cadena_tokens):
             return False
                 
     print("ERROR SINTÁCTICO: La secuencia de tokens no pertenece a la gramática.")
+    print("Derivaciones aplicadas (con códigos de token):")
+    for nt, prod in historial:
+        print(f"  {nt} -> {prod}")
     return False
 
 def leer_tokens():
@@ -180,7 +185,7 @@ def leer_tokens():
     with open('listado_tokens.txt', 'r', encoding='utf-8') as file:
         for line in file:
             for i in line.strip().split(' '):
-                tokens.append(str(i))
+                tokens.append(int(i))
     
     return tokens
 
@@ -195,5 +200,6 @@ tokens_prueba = [
 ]
 
 tokens_entrada = leer_tokens()
+print(tokens_entrada)
 
 analisis_sintactico(tokens_entrada)

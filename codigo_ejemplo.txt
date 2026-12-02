@@ -1,0 +1,3 @@
+public int fun prueba() {
+	public int abc = 1;
+}
