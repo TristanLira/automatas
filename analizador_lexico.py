@@ -55,62 +55,67 @@ def leer_codigo():
 
     return codigo
 
-def leer_codigo2():
-    path = input().strip('"').replace('\\', '/')
-    codigo = []
-
-    with open(path, "r", encoding="utf-8") as file:
-        for line in file:
-            codigo.extend(list(line.strip()))
-
-    codigo.append('$')
-    return codigo
-
 
 #algoritmo del AFD
 def analisis_lexico(codigo):
     tokens = []
 
-    while len(codigo) > 0:
+    for i, linea in enumerate(codigo):
+        try:
+            tokens.append(tokenizar_linea(linea))
+        except Exception as e:
+            print(f'{e} Linea {i+1}.')
+            raise Exception('No se generaron los tokens.')
+
+    return tokens
+
+
+def tokenizar_linea(linea):
+    #
+    linea.append('$')
+
+    tokens_linea = []
+
+    while len(linea) > 0:
         ultimo = ''
         q_i = q_0
-
-        while len(codigo) > 0 and q_i not in F:
-            s = codigo.pop(0)
+    
+        while len(linea) > 0 and q_i not in F:
+            s = linea.pop(0)
             ultimo = s
 
             if s not in S:
-                print(tokens)
                 raise Exception(f"Simbolo no reconocido ({s}).")
             
             q_i = matriz[q_i][s]
             #print(s, q_i)
-
+    
         if q_i == 6010:
             raise Exception(f'Error de identificador.')
         elif q_i == 7010:
             raise Exception(f'Error de constante numerica.')
-
+    
         #agrega el caracter que se consumió al reconocer el ultimo token
-        tokens.append(q_i)
+        tokens_linea.append(q_i)
 
+        #si la linea ya no tiene otro simbolo no sigue agregando para evitar un loop infinito
         if ultimo != '$':
-            codigo.insert(0, ultimo)
-
-    return tokens
+            linea.insert(0, ultimo)
+    
+    return tokens_linea
 
 def guardar_tokens(listado_tokens):
     ruta = os.path.dirname(os.path.abspath(__file__))
     archivo = os.path.join(ruta, "listado_tokens.txt")
 
     with open(archivo, "w", encoding="utf-8") as f:
-        for token in listado_tokens:
-            f.write(str(token) + '\n')
+        for linea in listado_tokens:
+            f.write(' '.join(str(i) for i in linea) + '\n')
 
 
 construir_matriz()
 
-codigo = leer_codigo2()
+codigo = leer_codigo()
 
 try:
     tokens = analisis_lexico(codigo)

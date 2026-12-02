@@ -102,11 +102,12 @@ GRAMATICA = {
         ['λ']
     ],
     'Op': [
-        [2020],
-        [2040],
-        [2030],
         [2010],
-        [2050]
+        [2020],
+        [2030],
+        [2040],
+        [2050],
+        [2060]
     ],
     'Or': [
         [2070],
@@ -178,10 +179,8 @@ def leer_tokens():
     tokens = []
     with open('listado_tokens.txt', 'r', encoding='utf-8') as file:
         for line in file:
-            try:
-                tokens.append(int(line))
-            except:
-                pass
+            for i in line.strip().split(' '):
+                tokens.append(str(i))
     
     return tokens
 
